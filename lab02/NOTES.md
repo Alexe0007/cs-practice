@@ -10,3 +10,6 @@ git commit -m "Describe local Git states"
 git branch -M main 
 принудительно переименовывает ветку на main
 
+Git и GitHub
+Git систеиа контроля версий, работает локально на компьютере
+GitHub облачный сервис для хранения git репозиториев
