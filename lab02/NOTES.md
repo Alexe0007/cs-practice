@@ -25,5 +25,9 @@ git diff
 git diff --staged
 показывает изменения, которые уже загрузили в индекс
 
+git switch -c explain-branches
+создает новую ветку с именем explain-branches и сразу переключается на нее
+
+
 
 
