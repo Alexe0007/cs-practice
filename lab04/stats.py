@@ -33,13 +33,15 @@ def average_by_city(records: list[dict]) -> dict:
         city = record["city"]
         total[city] = total.get(city, 0) + record["temperature"]
         count[city] = count.get(city, 0) + 1
-    return {city: total[city] / count[city] for city in total}
+    return {city: round(total[city] / count[city], 1) for city in total}
 
 
 def warmest_city(records: list[dict]) -> str:
     averages = average_by_city(records)
+    if not averages:
+        return ""
     best = ""
-    for city in averages:
+    for city in sorted(averages):
         if best == "" or averages[city] > averages[best]:
             best = city
     return best

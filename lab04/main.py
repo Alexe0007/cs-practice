@@ -11,7 +11,12 @@ def main():
 
     print(len(records))
     print(skipped)
-    print(average_by_city(records)[warmest_city(records)])
+
+    if records:
+        averages = average_by_city(records)
+        print(f"{averages[warmest_city(records)]:.1f}")
+    else:
+        print("0.0")
 
 
 if __name__ == "__main__":
