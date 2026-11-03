@@ -50,3 +50,12 @@ def parse_settings(lines: list[str]) -> dict:
             current_list = None
             settings[key] = _parse_value(value)
     return settings
+
+
+def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
+    merged_rows = []
+    for row in rows:
+        merged = dict(extra.get(row.get(key), {}))
+        merged.update(row)
+        merged_rows.append(merged)
+    return merged_rows
