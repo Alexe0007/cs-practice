@@ -26,10 +26,6 @@ def _parse_value(value: str):
     try:
         return float(value)
     except ValueError:
-        pass
-    try:
-        return float(value.replace(",", "."))
-    except ValueError:
         return value
 
 
