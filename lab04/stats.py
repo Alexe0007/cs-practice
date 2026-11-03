@@ -1,5 +1,12 @@
 def parse_record(line: str) -> dict:
-    city, temperature, date = line.split(";")
+    fields = line.split(";")
+    if len(fields) != 3:
+        raise ValueError("Ожидалось три поля: город;температура;дата")
+    city, temperature, date = fields
+    city = city.strip()
+    date = date.strip()
+    if not city or not date:
+        raise ValueError("Город и дата не могут быть пустыми")
     return {"city": city, "temperature": float(temperature), "date": date}
 
 
