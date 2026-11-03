@@ -7,7 +7,11 @@ def parse_record(line: str) -> dict:
     date = date.strip()
     if not city or not date:
         raise ValueError("Город и дата не могут быть пустыми")
-    return {"city": city, "temperature": float(temperature), "date": date}
+    try:
+        value = float(temperature.strip().replace(",", "."))
+    except ValueError:
+        raise ValueError(f"Температура не является числом: {temperature!r}") from None
+    return {"city": city, "temperature": value, "date": date}
 
 
 def read_valid(lines: list[str]) -> list[dict]:
