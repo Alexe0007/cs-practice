@@ -31,3 +31,22 @@ def make_charts(rows):
     ax.set_ylim(bottom=0, top=max(countries.values()) * 1.12)
     save_chart(fig, ax, "Семь стран с наибольшим числом запусков",
                "Код страны", "Число запусков", "countries.png")
+
+    launch_years = [r["launch_year"] for r in rows]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    limits = list(range(1955, 2021, 5))
+    ax.hist(launch_years, bins=limits, color="#215b9e", edgecolor="white")
+    ax.set_xticks(limits)
+    save_chart(fig, ax, "Распределение запусков по пятилетиям (1957–2018)",
+               "Год начала интервала", "Число запусков", "histogram.png")
+
+    dates = [r["JD"] for r in rows]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.scatter(launch_years, dates, s=9, color="#188477")
+    ax.ticklabel_format(axis="y", style="plain", useOffset=False)
+    i = dates.index(max(dates))
+    ax.annotate("Дата выбивается из общего ряда",
+                (launch_years[i], dates[i]), xytext=(-245, -20),
+                textcoords="offset points", arrowprops={"arrowstyle": "->"})
+    save_chart(fig, ax, "Проверка дат космических запусков",
+               "Год запуска", "Юлианская дата, дни", "dates.png")
