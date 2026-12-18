@@ -8,7 +8,7 @@ def main():
     rows = load_data()
     answers = get_answers(rows) + numpy_answers(rows)
     text = "\n".join(answers) + "\n"
-    print(text)
+    print(text, end="")
     make_charts(rows)
     folder = ROOT / "results"
     folder.mkdir(exist_ok=True)
