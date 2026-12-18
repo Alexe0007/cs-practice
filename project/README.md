@@ -30,4 +30,11 @@ python -m venv .venv
 
 ## Дашборд
 
-[Ссылка на Yandex DataLens](dashboard/LINK.txt) · [Скриншот](dashboard/dashboard.png)
+[Ссылка на Yandex DataLens](https://datalens.yandex/3ljh0ql3y6xal?_share_link=public) · [Скриншот](dashboard/dashboard.png)
+
+Можно выбрать страну и год. В DataLens добавлены два вычисляемых поля.
+
+- **Запуски** — `COUNT([category])`
+- **Успех, %** — `ROUND(100 * AVG(IF([category] = 'O', 1, 0)), 2)`
+
+Без фильтров таблица показывает результаты за весь период. Поэтому у США в ней 1 716 запусков, а в сравнении за 1957–1991 годы в отчёте — 1 055.
